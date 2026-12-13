@@ -1,0 +1,132 @@
+[
+  {
+    "action": "release",
+    "body": {
+      "pod": "A",
+      "floor_no": 3,
+      "seats": 4,
+      "windows": [
+        "540-570",
+        "570-600"
+      ],
+      "enabled": true
+    },
+    "expect": {
+      "windows": [
+        "540-600"
+      ]
+    }
+  },
+  {
+    "action": "release",
+    "body": {
+      "pod": "B",
+      "floor_no": 5,
+      "seats": 6,
+      "windows": [
+        "540-710"
+      ],
+      "enabled": true
+    },
+    "expect": {
+      "enabled": true
+    }
+  },
+  {
+    "action": "request",
+    "body": {
+      "meeting": "m",
+      "headcount": 3,
+      "earliest": 540,
+      "latest": 600,
+      "duration": 50
+    },
+    "expect": {
+      "duration": 50
+    }
+  },
+  {
+    "action": "fit",
+    "body": {
+      "suggestion": "q",
+      "meeting": "m"
+    },
+    "expect": {
+      "picks": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "action": "hold",
+    "body": {
+      "ticket": "t",
+      "suggestion": "q",
+      "pod": "A"
+    },
+    "expect": {
+      "begins": 540,
+      "ends": 590
+    }
+  },
+  {
+    "action": "hold",
+    "body": {
+      "ticket": "u",
+      "suggestion": "q",
+      "pod": "B"
+    },
+    "error": "duplicate_booking"
+  },
+  {
+    "action": "settle",
+    "body": {
+      "ticket": "t",
+      "minute": 565,
+      "arrived": false
+    },
+    "error": "too_early"
+  },
+  {
+    "action": "settle",
+    "body": {
+      "ticket": "t",
+      "minute": 590,
+      "arrived": false
+    },
+    "expect": {
+      "outcome": "missed"
+    }
+  },
+  {
+    "action": "request",
+    "body": {
+      "meeting": "n",
+      "headcount": 2,
+      "earliest": 590,
+      "latest": 610,
+      "duration": 10
+    },
+    "expect": {
+      "headcount": 2
+    }
+  },
+  {
+    "action": "fit",
+    "body": {
+      "suggestion": "z",
+      "meeting": "n"
+    },
+    "expect": {
+      "picks": [
+        "B",
+        "A"
+      ],
+      "attendance_pct": {
+        "A": 33.33,
+        "B": 50.0
+      }
+    }
+  }
+]
